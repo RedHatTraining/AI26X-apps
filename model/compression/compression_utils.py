@@ -25,8 +25,8 @@ def generate(model, tokenizer, prompts, max_new_tokens=40):
 
 
 def weights_size_mb(path):
-    """Return the size of the model weights files (*.safetensors) in MB."""
-    return sum(f.stat().st_size for f in Path(path).glob("*.safetensors")) / 1024**2
+    """Return the size of the model weights files (*.safetensors) in MB (1 MB = 1,000,000 bytes)."""
+    return sum(f.stat().st_size for f in Path(path).glob("*.safetensors")) / 1e6
 
 
 def print_answers(prompts, answers):
